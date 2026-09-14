@@ -86,6 +86,10 @@ if [[ -d "$HOME/Library/Application Support/Cursor" ]]; then
   link_one "cursor/keybindings.json" "$CURSOR_USER_DIR/keybindings.json"
 fi
 
+# Cursor global rules live in ~/.cursor/rules (not the app-support dir).
+mkdir -p "$HOME/.cursor/rules"
+link_one "cursor/rules/connections-hub.mdc" "$HOME/.cursor/rules/connections-hub.mdc"
+
 # ---------- Claude Code ------------------------------------------------------
 mkdir -p "$HOME/.claude"
 
@@ -119,6 +123,11 @@ EOF
 ensure_claude_settings_local
 link_one "claude/settings.json"       "$HOME/.claude/settings.json"
 link_one "claude/settings.local.json" "$HOME/.claude/settings.local.json"
+link_one "claude/CLAUDE.md"           "$HOME/.claude/CLAUDE.md"
+
+# ---------- Codex ------------------------------------------------------------
+mkdir -p "$HOME/.codex"
+link_one "codex/AGENTS.md"            "$HOME/.codex/AGENTS.md"
 
 # ---------- Empty backup dir → remove it ------------------------------------
 if [[ -d "$BACKUP_DIR" ]] && [[ -z "$(find "$BACKUP_DIR" -mindepth 1 -print -quit)" ]]; then

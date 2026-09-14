@@ -1,15 +1,12 @@
 {
-  "$schema": "https://json.schemastore.org/claude-settings.json",
-  "theme": "auto",
-  "permissions": {
-      "allow": [
-        "Bash(npm run list)",
-        "Bash(npm run test *)"
-      ],
-      "deny": [
-        "Bash(curl *)",
-        "Read(./.env)",
-        "Read(./secrets/**)"
-      ]
-  }
+    "apiKeyHelper": "ral token",
+    "env": {
+        "ANTHROPIC_BASE_URL": "https://gateway.ralliant.dev",
+        "CLAUDE_CODE_ENABLE_GATEWAY_MODEL_DISCOVERY": "1"
+    },
+    "permissions": {
+        "deny": [
+            "WebSearch"
+        ]
+    }
 }

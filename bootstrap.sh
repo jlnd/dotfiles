@@ -86,9 +86,8 @@ if [[ -d "$HOME/Library/Application Support/Cursor" ]]; then
   link_one "cursor/keybindings.json" "$CURSOR_USER_DIR/keybindings.json"
 fi
 
-# Cursor global rules live in ~/.cursor/rules (not the app-support dir).
-mkdir -p "$HOME/.cursor/rules"
-link_one "cursor/rules/connections-hub.mdc" "$HOME/.cursor/rules/connections-hub.mdc"
+# Cursor global rule retired (full cut-over to Claude Code). Global guidance now
+# lives only in claude/CLAUDE.md (codex/AGENTS.md is a symlink to it).
 
 # ---------- Claude Code ------------------------------------------------------
 mkdir -p "$HOME/.claude"

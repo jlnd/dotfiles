@@ -5,7 +5,7 @@
 When a task requires connecting to an external service or API — e.g. Google
 Analytics (GA4), Google Tag Manager, Jira/Confluence, BigCommerce, Hygraph,
 Makeswift, Vercel, GitHub, SharePoint, Fabric, FullStory, Bing Webmaster Tools,
-TFS — **first check whether a connection is already set up** in
+TFS, HubSpot, Optimizely, Miro — **first check whether a connection is already set up** in
 `~/Documents/work-command-center/connections/` before creating new credentials,
 service accounts, or auth flows.
 

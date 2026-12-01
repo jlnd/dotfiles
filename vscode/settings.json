@@ -67,4 +67,9 @@
   "[html]": {
     "editor.defaultFormatter": "esbenp.prettier-vscode",
   },
+  "claudeCode.preferredLocation": "panel",
+  "chat.byokUtilityModelDefault": "mainAgent",
+  "chat.mcp.discovery.enabled": {
+    "claude-desktop": true
+  },
 }

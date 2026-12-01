@@ -30,3 +30,5 @@ venv/
 # Logs / caches
 *.log
 .cache/
+
+**/.claude/settings.local.json

@@ -22,7 +22,7 @@ dotfiles/
 ├── iterm2/              # iTerm2 exported preferences (com.googlecode.iterm2.plist)
 ├── vscode/              # settings.json, keybindings.json, extensions.txt
 └── cursor/              # settings.json, keybindings.json, extensions.txt, mcp.json.example
-└── claude/              # Claude Code settings.json (+ settings.local.json.example for docs)
+└── claude/              # Claude Code settings.json, CLAUDE.md, skills/, hooks/
 
 
 ```
@@ -140,21 +140,20 @@ re-export workflow.
 
 After running `install.sh` (or `./bootstrap.sh` on an existing machine):
 
-- `claude/settings.json` is symlinked to `~/.claude/settings.json`
-  (permissions, theme, non-secret Bedrock flags like `CLAUDE_CODE_USE_BEDROCK`
-  and `AWS_REGION`). Claude Code reads these at startup — including from the
-  desktop app, which does **not** load your shell profile.
-- `claude/settings.local.json` is symlinked to `~/.claude/settings.local.json`
-  for machine-specific secrets (e.g. `AWS_BEARER_TOKEN_BEDROCK`). The file
-  lives in the dotfiles repo on each machine but is **gitignored** — copy
-  `claude/settings.local.json.example` on a new machine and fill in your token.
-  On first bootstrap, an existing token in `~/.zshrc.local` is migrated
-  automatically.
+- `claude/settings.json` is symlinked to `~/.claude/settings.json` (user-level
+  settings for every project). This repo is public, so keep secrets out of it;
+  auth comes from `apiKeyHelper`.
+- `claude/CLAUDE.md`, `claude/skills/` and `claude/hooks/` are symlinked into
+  `~/.claude/`. The directories are linked whole, so new skills or hooks
+  Claude Code creates land in the repo automatically.
+- There is no user-level `settings.local.json`. Claude Code's "local" scope is
+  per-repo: `<repo>/.claude/settings.local.json`, kept out of git. Put
+  machine-only env vars or secrets in `~/.zshrc.local` instead.
+- Machine-only settings for every session (e.g. work-specific `autoMode`
+  context) go in `/Library/Application Support/ClaudeCode/managed-settings.d/*.json`
+  (root-owned, needs sudo). It's outside this repo, so it never syncs.
 - `~/.claude.json` and everything else under `~/.claude/` (sessions, projects,
   plugins cache) stays **local only** — do not add those to the repo.
-
-Verify Bedrock with `/status` inside Claude Code after a full app restart
-(Cmd+Q, then reopen).
 
 ## Config map (avoid mixing these up)
 
@@ -163,8 +162,8 @@ Verify Bedrock with `/status` inside Claude Code after a full app restart
 | `~/.dotfiles/cursor/` | Cursor editor UI prefs | Yes (symlinked) |
 | `~/.cursor` | Cursor runtime (MCP, extensions, skills, state) | No |
 | `~/.dotfiles/claude/settings.json` | Claude Code shared settings | Yes (symlinked) |
-| `~/.dotfiles/claude/settings.local.json` | Claude Code secrets (Bedrock token) | Per-machine (gitignored) |
-| `~/.claude/` (except the two settings files) | Claude runtime, sessions | No |
+| `~/.dotfiles/claude/CLAUDE.md`, `skills/`, `hooks/` | Claude Code global guidance, skills, hooks | Yes (symlinked) |
+| `~/.claude/` (everything else) | Claude runtime, sessions | No |
 | `~/.claude.json` | Claude app/onboarding state | No |
 | `~/.codex` | Codex CLI config | No (future optional) |
 
@@ -199,9 +198,6 @@ Never commit any of these — they're in `.gitignore` already:
 - `~/.zshrc.local`, `~/.gitconfig.local`
 - `~/.ssh/`, `~/.gnupg/`
 - `~/.cursor/mcp.json` (use `cursor/mcp.json.example` as a template)
-- `claude/settings.local.json`, `cursor/mcp.local.json`, `*.local.json`
+- `cursor/mcp.local.json`, `*.local.json`
 - `.env`, `.env.*`, anything matching `*_token`, `*_secret`, `*.pem`, `*.key`
 
-Claude Code Bedrock auth: non-secret flags in `claude/settings.json`;
-`AWS_BEARER_TOKEN_BEDROCK` in `claude/settings.local.json` (gitignored).
-Do not put Bedrock vars in `~/.zshrc.local` — the desktop app won't see them.

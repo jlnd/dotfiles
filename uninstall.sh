@@ -52,7 +52,9 @@ TARGETS=(
   "Library/Application Support/Cursor/User/settings.json"
   "Library/Application Support/Cursor/User/keybindings.json"
   ".claude/settings.json"
-  ".claude/settings.local.json"
+  ".claude/CLAUDE.md"
+  ".claude/skills"
+  ".claude/hooks"
 )
 
 for rel in "${TARGETS[@]}"; do

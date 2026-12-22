@@ -1,12 +1,189 @@
 {
-    "apiKeyHelper": "ral token",
-    "env": {
-        "ANTHROPIC_BASE_URL": "https://gateway.ralliant.dev",
-        "CLAUDE_CODE_ENABLE_GATEWAY_MODEL_DISCOVERY": "1"
-    },
-    "permissions": {
-        "deny": [
-            "WebSearch"
+  "apiKeyHelper": "ral token",
+  "env": {
+    "ANTHROPIC_BASE_URL": "https://gateway.ralliant.dev",
+    "ANTHROPIC_DEFAULT_HAIKU_MODEL": "claude-haiku-5-5",
+    "ANTHROPIC_SMALL_FAST_MODEL": "claude-haiku-5-5",
+    "CLAUDE_CODE_API_KEY_HELPER_TTL_MS": "180000",
+    "CLAUDE_CODE_AUTO_MODE_SERVER": "0",
+    "CLAUDE_CODE_DISABLE_EXPERIMENTAL_BETAS": "0",
+    "CLAUDE_CODE_ENABLE_GATEWAY_MODEL_DISCOVERY": "0"
+  },
+  "hooks": {
+    "Notification": [
+      {
+        "hooks": [
+          {
+            "command": "/Users/joel.davis/.config/iterm2/cc-status",
+            "type": "command"
+          }
         ]
+      }
+    ],
+    "PermissionRequest": [
+      {
+        "hooks": [
+          {
+            "command": "/Users/joel.davis/.config/iterm2/cc-status",
+            "type": "command"
+          }
+        ]
+      }
+    ],
+    "PostToolUse": [
+      {
+        "hooks": [
+          {
+            "command": "/Users/joel.davis/.config/iterm2/cc-status",
+            "type": "command"
+          }
+        ]
+      }
+    ],
+    "PreToolUse": [
+      {
+        "hooks": [
+          {
+            "command": "/Users/joel.davis/.config/iterm2/cc-status",
+            "type": "command"
+          }
+        ]
+      }
+    ],
+    "SessionEnd": [
+      {
+        "hooks": [
+          {
+            "command": "/Users/joel.davis/.config/iterm2/cc-status",
+            "type": "command"
+          }
+        ]
+      }
+    ],
+    "SessionStart": [
+      {
+        "hooks": [
+          {
+            "command": "/Users/joel.davis/.config/iterm2/cc-status",
+            "type": "command"
+          }
+        ]
+      }
+    ],
+    "Stop": [
+      {
+        "hooks": [
+          {
+            "command": "/Users/joel.davis/.config/iterm2/cc-status",
+            "type": "command"
+          },
+          {
+            "command": "~/.claude/hooks/ral-budget.sh stop",
+            "timeout": 15,
+            "type": "command"
+          }
+        ]
+      }
+    ],
+    "StopFailure": [
+      {
+        "hooks": [
+          {
+            "command": "/Users/joel.davis/.config/iterm2/cc-status",
+            "type": "command"
+          }
+        ]
+      }
+    ],
+    "SubagentStop": [
+      {
+        "hooks": [
+          {
+            "command": "/Users/joel.davis/.config/iterm2/cc-status",
+            "type": "command"
+          }
+        ]
+      }
+    ],
+    "UserPromptSubmit": [
+      {
+        "hooks": [
+          {
+            "command": "/Users/joel.davis/.config/iterm2/cc-status",
+            "type": "command"
+          },
+          {
+            "command": "~/.claude/hooks/ral-budget.sh start",
+            "timeout": 15,
+            "type": "command"
+          }
+        ]
+      }
+    ]
+  },
+  "model": "claude-sonnet-5-5",
+  "modelPicker": {
+    "options": [
+      {
+        "description": "Ambitious coding and long-running agents at a premium price · $10/$50 per Mtok",
+        "label": "claude-fable-5-1",
+        "model": "claude-fable-5-1"
+      },
+      {
+        "description": "Ambitious coding and long-running agents at a premium price · $8/$40 per Mtok",
+        "label": "claude-fable-5-2",
+        "model": "claude-fable-5-2"
+      },
+      {
+        "description": "Quick edits, small questions, subagents · $0.1/$0.5 per Mtok",
+        "label": "claude-haiku-5-5",
+        "model": "claude-haiku-5-5"
+      },
+      {
+        "description": "Hardest problems and large refactors · $4/$20 per Mtok",
+        "label": "claude-opus-5-5",
+        "model": "claude-opus-5-5"
+      },
+      {
+        "description": "Default for everyday coding · $2/$10 per Mtok",
+        "label": "claude-sonnet-5-5",
+        "model": "claude-sonnet-5-5"
+      },
+      {
+        "behavesAs": "claude-opus-5-5",
+        "description": "Complex reasoning at the highest price · $10/$50 per Mtok",
+        "label": "gpt-6-astra",
+        "model": "gpt-6-astra"
+      },
+      {
+        "behavesAs": "claude-haiku-5-5",
+        "description": "Bulk and simple tasks at the lowest price · $0.1/$0.5 per Mtok",
+        "label": "gpt-6-luna",
+        "model": "gpt-6-luna"
+      },
+      {
+        "behavesAs": "claude-sonnet-5-5",
+        "description": "Everyday coding on OpenAI · $2/$10 per Mtok",
+        "label": "gpt-6.1-sol",
+        "model": "gpt-6.1-sol"
+      },
+      {
+        "behavesAs": "claude-sonnet-5-5",
+        "description": "Lower-cost everyday coding on OpenAI; above 272000 context: $2/$7.5 per Mtok (cache read/write $0.1/$2.5) · $1/$5 per Mtok",
+        "label": "gpt-6.1-terra",
+        "model": "gpt-6.1-terra"
+      }
+    ],
+    "replaceBuiltInOptions": true
+  },
+  "modelSettings": {
+    "claude-opus-5-5": {
+      "effortLevel": "high"
     }
+  },
+  "permissions": {
+    "deny": [
+      "WebSearch"
+    ]
+  }
 }

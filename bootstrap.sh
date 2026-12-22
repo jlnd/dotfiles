@@ -92,37 +92,11 @@ fi
 # ---------- Claude Code ------------------------------------------------------
 mkdir -p "$HOME/.claude"
 
-ensure_claude_settings_local() {
-  local src="$DOTFILES_DIR/claude/settings.local.json"
-  [[ -e "$src" ]] && return
-
-  if [[ -r "$HOME/.zshrc.local" ]]; then
-    local token
-    token="$(grep -E '^export AWS_BEARER_TOKEN_BEDROCK=' "$HOME/.zshrc.local" \
-      | head -1 \
-      | sed -E 's/^export AWS_BEARER_TOKEN_BEDROCK="([^"]*)".*/\1/')"
-    if [[ -n "$token" ]]; then
-      cat > "$src" <<EOF
-{
-  "\$schema": "https://json.schemastore.org/claude-code-settings.json",
-  "env": {
-    "AWS_BEARER_TOKEN_BEDROCK": "$token"
-  }
-}
-EOF
-      echo "  created: $src (migrated token from ~/.zshrc.local)"
-      return
-    fi
-  fi
-
-  cp "$DOTFILES_DIR/claude/settings.local.json.example" "$src"
-  echo "  created: $src from example — fill in AWS_BEARER_TOKEN_BEDROCK"
-}
-
-ensure_claude_settings_local
 link_one "claude/settings.json"       "$HOME/.claude/settings.json"
-link_one "claude/settings.local.json" "$HOME/.claude/settings.local.json"
 link_one "claude/CLAUDE.md"           "$HOME/.claude/CLAUDE.md"
+# Whole directories, so anything Claude Code creates in them lands in the repo.
+link_one "claude/skills"             "$HOME/.claude/skills"
+link_one "claude/hooks"              "$HOME/.claude/hooks"
 
 # ---------- Codex ------------------------------------------------------------
 mkdir -p "$HOME/.codex"

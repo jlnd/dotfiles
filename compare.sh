@@ -32,7 +32,9 @@ PAIRS=(
   "cursor/settings.json"    "Library/Application Support/Cursor/User/settings.json"
   "cursor/keybindings.json" "Library/Application Support/Cursor/User/keybindings.json"
   "claude/settings.json"       ".claude/settings.json"
-  "claude/settings.local.json" ".claude/settings.local.json"
+  "claude/CLAUDE.md"           ".claude/CLAUDE.md"
+  "claude/skills"              ".claude/skills"
+  "claude/hooks"               ".claude/hooks"
 )
 
 # ANSI colors (only if stdout is a tty)
@@ -80,6 +82,16 @@ compare_pair() {
     out "${YEL}  (no file at $repo_path — your local version is unique)${RST}"
     out "  --- live ($home_path) ---"
     sed 's/^/    /' "$home_path" | tee -a "$REPORT"
+    return
+  fi
+
+  if [[ -d "$home_path" ]]; then
+    if diff -rq "$repo_path" "$home_path" >/dev/null 2>&1; then
+      out "${GRN}  identical — nothing to merge${RST}"
+    else
+      out "${YEL}  directories differ — diff (repo → live):${RST}"
+      diff -ru "$repo_path" "$home_path" | sed 's/^/    /' | tee -a "$REPORT"
+    fi
     return
   fi
 
